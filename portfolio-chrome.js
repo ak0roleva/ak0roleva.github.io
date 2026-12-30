@@ -1,5 +1,38 @@
 /* Shared site navigation, localization and contact component. Works on file:// and hosted URLs. */
 (() => {
+// Prefer an explicit language, then a deliberate user preference, a recognizable
+// source locale, and finally the browser locale. No geolocation or external calls.
+const normalizeLang=value=>/^(ru|en)(?:[-_]|$)/i.test(value||'')?value.slice(0,2).toLowerCase():null;
+function initialLanguage(){
+ const explicit=normalizeLang(new URLSearchParams(location.search).get('lang'));
+ if(explicit)return explicit;
+ try{const preferred=normalizeLang(localStorage.getItem('portfolio-language-choice'));if(preferred)return preferred}catch{}
+ try{
+  if(document.referrer){
+   const ref=new URL(document.referrer);
+   if(ref.origin!==location.origin){
+    const fromParam=normalizeLang(ref.searchParams.get('lang')||ref.searchParams.get('locale')||ref.searchParams.get('hl'));
+    if(fromParam)return fromParam;
+    const fromPath=normalizeLang(ref.pathname.split('/')[1]);
+    if(fromPath)return fromPath;
+    if(/\.(ru|xn--p1ai|su)$/i.test(ref.hostname)||/(^|\.)setka\.ru$/i.test(ref.hostname))return 'ru';
+    if(/\.(uk|us|au|nz|ie)$/i.test(ref.hostname))return 'en';
+   }
+  }
+ }catch{}
+ const languages=navigator.languages?.length?navigator.languages:[navigator.language];
+ return languages.map(normalizeLang).find(Boolean)||'en';
+}
+if(document.currentScript?.hasAttribute('data-portfolio-entry')){
+ const next=new URL('Главная/index.html',location.href);
+ next.search=location.search;
+ next.searchParams.set('v','2'); // Internal switch for the approved motion system.
+ next.searchParams.set('lang',initialLanguage());
+ next.hash=location.hash;
+ location.replace(next.href);
+ return;
+}
+
 const portfolioV2=new URLSearchParams(location.search).get('v')==='2'||location.pathname.endsWith('/index-v2.html');
 const cases=[{"id":"tempo","title":"Tempo Atlas","href":"../Tempo Atlas/index.html","sections":[["#research","Развитие","Evolution"],["#architecture","Архитектура","Architecture"],["#allocation","Распределение задач","Work allocation"],["#reporting","Отчётность","Reporting"],["#qa","AI и проверка","AI & review"],["#result","Результат","Outcome"]]},{"id":"b2b","title":"B2B Automation Website","href":"../B2B Automation Website/index.html","sections":[["#structure","Структура","Structure"],["#quiz","Квиз","Quiz"],["#visual","Дизайн","Design"],["#ai","AI-процесс","AI workflow"],["#result","Результат","Outcome"]]},{"id":"content","title":"Content Studio","href":"../Content Studio/index.html","sections":[["#process","Процесс","Process"],["#editors","Редакторы","Editors"],["#booklet","Буклет","Booklet"],["#result","Результат","Outcome"]]},{"id":"telegram","title":"Telegram Bots","href":"../Telegram Bots/index.html","sections":[["#task","Task Bot","Task Bot"],["#lead","Lead Bot","Lead Bot"],["#workload","Workload Bot","Workload Bot"],["#result","Результат","Outcome"]]},{"id":"source","title":"Source Lens","href":"../Source Lens/index.html","sections":[["#research","Источники","Sources"],["#analysis","AI-анализ","AI analysis"],["#result","Результат концепта","Concept outcome"]]}];
 const headerTemplate="<header class=\"header shell portfolio-header\">\n <a class=\"wordmark\" href=\"#top\">Anka Koroleva<span>.</span></a>\n <nav class=\"glass nav\" aria-label=\"Навигация\">\n  <a href=\"#work\" data-ru=\"Работы\" data-en=\"Work\">Работы</a><a href=\"#about\" data-ru=\"Обо мне\" data-en=\"About me\">Обо мне</a><a href=\"#contacts\" data-ru=\"Контакты\" data-en=\"Contact\">Контакты</a>\n </nav>\n <div class=\"header-actions\"><div class=\"language-picker\"><button class=\"glass language\" id=\"language\" type=\"button\" aria-expanded=\"false\" aria-controls=\"language-options\" aria-label=\"Язык: русский\">RU</button><div class=\"language-options\" id=\"language-options\"><button class=\"glass language\" id=\"language-option\" type=\"button\" aria-label=\"Switch to English\">EN</button></div></div><button class=\"glass menu\" id=\"menu\" type=\"button\" aria-label=\"Открыть меню\" aria-expanded=\"false\">☰</button></div>\n</header>";
@@ -81,13 +114,13 @@ if(!isHome){
  document.querySelector('.portfolio-footer').insertAdjacentHTML('beforebegin',`<nav class="portfolio-case-links portfolio-shell" aria-label="Другие кейсы" data-en-aria="Other case studies">${make(prev,'prev')}${make(next,'next')}</nav>`);
 }
 // All page types share one language choice. An explicit link language wins over the saved value.
-let lang='ru';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('portfolio-language')||'ru'}catch{}lang=lang==='en'?'en':'ru';
+let lang=initialLanguage();
 const labels=[...document.querySelectorAll('[data-en]')].map(el=>({el,ru:el.dataset.ru??el.textContent,en:el.dataset.en}));
 const aria=[...document.querySelectorAll('[data-en-aria]')].map(el=>({el,ru:el.getAttribute('aria-label'),en:el.dataset.enAria}));
 const picker=header.querySelector('.language-picker'),button=document.querySelector('#language'),option=document.querySelector('#language-option');
 const menu=document.querySelector('#menu'),closeMenu=document.querySelector('#close-menu');
 const closePicker=()=>{picker.classList.remove('is-open');button.setAttribute('aria-expanded','false')};const openPicker=()=>{picker.classList.add('is-open');button.setAttribute('aria-expanded','true')};
-button.addEventListener('click',()=>picker.classList.contains('is-open')?closePicker():openPicker());option.addEventListener('click',()=>{setLang(lang==='ru'?'en':'ru');closePicker();button.focus()});picker.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openPicker()});picker.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closePicker()});picker.addEventListener('focusout',e=>{if(!picker.contains(e.relatedTarget))closePicker()});picker.addEventListener('keydown',e=>{if(e.key==='Escape'){closePicker();button.focus()}else if(e.key==='ArrowDown'){e.preventDefault();openPicker();option.focus()}});document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))closePicker()});
+button.addEventListener('click',e=>{if(e.detail>0&&matchMedia('(hover:hover) and (pointer:fine)').matches){openPicker();return}picker.classList.contains('is-open')?closePicker():openPicker()});option.addEventListener('click',()=>{setLang(lang==='ru'?'en':'ru');closePicker();button.focus()});picker.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openPicker()});picker.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closePicker()});picker.addEventListener('focusout',e=>{if(!picker.contains(e.relatedTarget))closePicker()});picker.addEventListener('keydown',e=>{if(e.key==='Escape'){closePicker();button.focus()}else if(e.key==='ArrowDown'){e.preventDefault();openPicker();setTimeout(()=>{if(picker.classList.contains('is-open')&&picker.contains(document.activeElement))option.focus()},220)}});document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))closePicker()});
 menu.setAttribute('aria-controls','mobile-nav');
 // A single visual icon state is shared by the fixed header and the modal's close button.
 const motionMenu=portfolioV2;
@@ -136,10 +169,10 @@ mobile.addEventListener('close',()=>{
 // Version 1 remains the default. Version 2 shares unchanged pages, and routes edited pages to their sibling index-v2.html.
 
 const revisedCaseFolders=new Set(['Tempo Atlas','B2B Automation Website','Content Studio','Telegram Bots','Главная']);
-if(portfolioV2&&!document.title.includes('· V2'))document.title+=' · V2';
+
 function refreshLink(a){const original=a.dataset.originalHref??a.getAttribute('href');if(!original||original.startsWith('#'))return;a.dataset.originalHref=original;const dest=new URL(original,location.href);if(portfolioV2){dest.searchParams.set('v','2')}dest.searchParams.set('lang',lang);a.href=dest.href}
 const copies=[...document.querySelectorAll('[data-copy]')];
-function setLang(next){lang=next==='en'?'en':'ru';document.documentElement.lang=lang;try{localStorage.setItem('portfolio-language',lang);let u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u.href)}catch{}
+function setLang(next,remember=true){lang=next==='en'?'en':'ru';document.documentElement.lang=lang;if(remember){try{localStorage.setItem('portfolio-language-choice',lang)}catch{}}try{let u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u.href)}catch{}
  labels.forEach(({el,ru,en})=>el.textContent=lang==='en'?en:ru);aria.forEach(({el,ru,en})=>el.setAttribute('aria-label',lang==='en'?en:ru));
  button.textContent=lang.toUpperCase();option.textContent=lang==='ru'?'EN':'RU';button.setAttribute('aria-label',lang==='ru'?'Язык: русский':'Language: English');option.setAttribute('aria-label',lang==='ru'?'Switch to English':'Переключить на русский');menu.setAttribute('aria-label',lang==='ru'?'Открыть меню':'Open menu');closeMenu.setAttribute('aria-label',lang==='ru'?'Закрыть':'Close');nav.setAttribute('aria-label',lang==='ru'?'Навигация':'Navigation');
  const skip=document.querySelector('.skip');if(skip)skip.textContent=lang==='ru'?'К работам':'Skip to work';
@@ -150,5 +183,5 @@ function setLang(next){lang=next==='en'?'en':'ru';document.documentElement.lang=
  window.dispatchEvent(new CustomEvent('portfolio:language',{detail:{lang}}));
 }
 copies.forEach(b=>{let timer;b.addEventListener('click',async()=>{const value=b.previousElementSibling.textContent.trim(),feedback=b.nextElementSibling;let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true}}catch{}if(!copied){const field=document.createElement('textarea');field.value=value;field.readOnly=true;field.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';(b.closest('dialog')||document.body).append(field);field.select();try{copied=document.execCommand('copy')}catch{}finally{field.remove();b.focus({preventScroll:true})}}feedback.textContent=copied?(lang==='ru'?'Скопировано':'Copied'):(lang==='ru'?'Не удалось скопировать':'Could not copy');clearTimeout(timer);timer=setTimeout(()=>feedback.textContent='',2600)})});
-window.PortfolioChrome={getLang:()=>lang,setLang,cases};setLang(lang);
+window.PortfolioChrome={getLang:()=>lang,setLang,cases};setLang(lang,false);
 })();
