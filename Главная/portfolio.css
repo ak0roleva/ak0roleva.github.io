@@ -2,7 +2,10 @@
 .language-picker{position:relative;display:grid;align-items:start}
 .language-options{position:absolute;top:100%;left:0;padding-top:6px;visibility:hidden;opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
 .language-picker.is-open .language-options{visibility:visible;opacity:1;transform:none;pointer-events:auto}
-.language-options .language{border:0;background:none;color:rgba(245,245,245,.56);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:color .2s}.language-options .language:hover,.language-options .language:focus-visible,.language-options .language:active{color:var(--fg);background:none;box-shadow:none;transform:none}.language-options .language:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px}
+.language-options .language{border:0;background:none;color:rgba(245,245,245,.56);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:color .2s}
+.language-options .language:focus-visible,.language-options .language:active{color:var(--fg);background:none;box-shadow:none;transform:none}
+@media (hover:hover) and (pointer:fine){.language-options .language:hover{color:var(--fg);background:none;box-shadow:none;transform:none}}
+.language-options .language:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px}
 .section-head h2{font-size:5.625rem;font-weight:500;line-height:.96;letter-spacing:-.075em}
 .works .section-head{margin-bottom:clamp(38px,7vw,100px)}
 .category-title{font-size:2.4375rem!important;font-weight:500;letter-spacing:-.045em!important}
@@ -13,9 +16,13 @@
 .project-media>div[data-visual]{height:100%;width:100%}
 .artwork{position:relative;isolation:isolate;width:100%;height:100%;min-width:0;aspect-ratio:1.75;overflow:hidden;container-type:inline-size}
 .artwork img{display:block;width:100%;height:100%;object-fit:cover}
-.project-media:hover .artwork img{transform:none}
+
+@media (hover:hover) and (pointer:fine){.project-media:hover .artwork img{transform:none}}
+
 .project-media .artwork>*{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
-.project-media:hover .artwork>*{transform:scale(1.025)}
+
+@media (hover:hover) and (pointer:fine){.project-media:hover .artwork>*{transform:scale(1.025)}}
+
 .media-arrow{z-index:3;box-shadow:0 6px 25px #0004}
 .art-commerce{background:#dce1df;color:#1c2422;display:grid;align-content:center;padding:6% 7% 7.5%}
 .commerce-board{display:grid;grid-template-columns:1fr .73fr;gap:2%;height:100%;min-height:0;align-items:center}
@@ -177,12 +184,19 @@
 .contact-socials{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .contact-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:8px 17px;font-size:13px;font-weight:500;white-space:nowrap;letter-spacing:-.01em}
 .contact-pill span[aria-hidden]{color:var(--muted);font-size:14px;transition:color .2s}
-.contact-pill:hover span[aria-hidden]{color:var(--fg)}
+
+@media (hover:hover) and (pointer:fine){.contact-pill:hover span[aria-hidden]{color:var(--fg)}}
+
 .contact-email-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
 .contact-email{font-size:15px;color:#b9b9be;overflow-wrap:anywhere;transition:color .2s}
-.contact-email:hover{color:var(--fg)}
+
+@media (hover:hover) and (pointer:fine){.contact-email:hover{color:var(--fg)}}
+
 .contact-copy{display:grid;place-items:center;flex-shrink:0;width:38px;height:40px;padding:0;background:none;border:0;color:#a6a6af;cursor:pointer;transition:color .2s}
-.contact-copy:hover,.contact-copy:focus-visible{color:var(--fg)}
+
+.contact-copy:focus-visible{color:var(--fg)}
+@media (hover:hover) and (pointer:fine){.contact-copy:hover{color:var(--fg)}}
+
 .copy-outline{position:relative;width:14px;height:14px}
 .copy-outline::before,.copy-outline::after{content:"";position:absolute;border:1px solid currentColor;border-radius:2px;width:9px;height:9px}
 .copy-outline::before{top:0;left:0;background:var(--bg)}
@@ -230,7 +244,9 @@ body[data-page="home"] .works .section-head h2{font-size:3.25rem;line-height:1.0
 .work-caption{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1fr);align-items:start;gap:14px;padding-top:12px;min-height:67px}
 .work-caption h4{margin:0;font-size:1.625rem;font-weight:500;line-height:1.13;letter-spacing:-.045em;transition:color .2s}
 .work-caption p{margin:0;color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:break-word}
-@media(hover:hover){.work-card-link:hover .work-media>img{transform:scale(1.025)}}
+@media(hover:hover){
+@media (hover:hover) and (pointer:fine){.work-card-link:hover .work-media>img{transform:scale(1.025)}}
+}
 @media(max-width:1149px){.work-collection{grid-template-columns:minmax(0,1fr);gap:34px}.work-group-grid{gap:24px}.work-group-title{font-size:23px;margin-bottom:16px}.work-caption h4{font-size:24px}.work-caption{min-height:0;padding-bottom:8px}}
 @media(max-width:600px){body[data-page="home"] .works{padding-top:32px;padding-bottom:45px}body[data-page="home"] .works .section-head{margin-bottom:23px}.work-collection{gap:34px}.work-group-grid{gap:21px}.work-group-title{font-size:21px;margin-bottom:15px}.work-card .work-media{aspect-ratio:1.78}.work-caption{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:12px;padding-top:11px;padding-bottom:0}.work-caption h4{font-size:23px}.work-caption p{font-size:13px}.work-card .cover-visual .art-credit{left:8%;right:8%;font-size:8px}}
 @media(max-width:360px){.work-caption h4{font-size:21px}.work-caption{gap:10px}.work-caption p{font-size:12px}}
@@ -269,7 +285,10 @@ body[data-page="home"]{overflow-x:clip}
 body[data-page="home"] .works .section-head{margin-bottom:20px}
 .work-index{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:32px}
 .work-index a{color:var(--muted);font-size:13px;line-height:1.55;padding:5px 0;border-bottom:1px solid #ffffff25;text-decoration:none;transition:color .2s,border-color .2s}
-.work-index a:hover,.work-index a:focus-visible{color:var(--fg);border-color:var(--accent)}
+
+.work-index a:focus-visible{color:var(--fg);border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.work-index a:hover{color:var(--fg);border-color:var(--accent)}}
+
 .work-index a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* Work layout: responsive by available content width, not device names. */
 /* Fixed / Hug / Fill / Wrap — desktop reference 360 × 216. */
@@ -368,7 +387,9 @@ body[data-page="home"] .works .section-head{margin-bottom:20px}
 .cover-visual .main{width:51%;left:1%;top:3%;--piece-transform:rotate(-6deg)}
 .cover-visual .detail{width:43%;left:42%;top:12%;--piece-transform:rotate(5deg)}
 .cover-visual .mobile{width:29%;left:72%;top:20%;--piece-transform:rotate(5deg)}
-@media(hover:hover){#work .work-card-link:hover .cover-scene{transform:scale(1.045)}}
+@media(hover:hover){
+@media (hover:hover) and (pointer:fine){#work .work-card-link:hover .cover-scene{transform:scale(1.045)}}
+}
 #work .work-card-link:active .cover-scene{transform:scale(1.015);transition-duration:.09s}
 #work .work-caption h4,#work .work-index a{transition-duration:.15s}
 body[data-page="home"] .hero-bottom .glass{transition:background .15s,border-color .15s,transform .12s}
@@ -526,7 +547,7 @@ body[data-page="home"] .hero-title>span{padding-bottom:.17em;margin-bottom:-.11e
   body[data-page="home"] .hero-bottom>.cta{display:none}
   body[data-page="home"] .mobile-hero-actions{display:grid;gap:8px;width:100%}
   body[data-page="home"] .mobile-hero-actions .mobile-action{width:100%}
-  body[data-page="home"] .works{padding-top:24px;border-top:1px solid var(--rule)}
+  body[data-page="home"] .works{padding-top:24px;border-top:0}
   body[data-page="home"] .works .section-head h2{font-size:2.125rem}
   body[data-page="home"] .work-sections>.work-group{padding-top:28px;padding-bottom:58px}
   body[data-page="home"] .work-sections>.work-group:last-child{padding-bottom:30px}
@@ -658,22 +679,27 @@ body[data-page="home"] .capabilities .capability h3{width:100%;font-size:2.125re
 body[data-page="home"] .capabilities .capability>p:not(.capability-tools){font-size:.9375rem;line-height:1.7;overflow-wrap:break-word}
 body[data-page="home"] .capabilities .capability-tools{font-size:.6875rem;line-height:1.8}
 body[data-page="home"] .capabilities .capabilities-head>p{font-size:.9375rem;line-height:1.75}
-@container capability-shell (width < 45.5rem){
- .capabilities-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1rem;row-gap:2.25rem}
- .capability{grid-column:span 2}
- .capability:nth-child(3){grid-column:2 / span 2}
+/* Reference desktop card: 427px. Wrap unchanged cards at 1313 / 870px.
+   At wide desktop keep the approved 440px cap; the mobile variant is Fill. */
+.capabilities-grid{grid-template-columns:repeat(3,26.6875rem);column-gap:clamp(1rem,calc((100cqw - 80.0625rem)/2),3.75rem)}
+@container capability-shell (width >= 90rem){
+ .capabilities-grid{grid-template-columns:repeat(3,27.5rem);column-gap:3.75rem}
+}
+@container capability-shell (width < 82.0625rem){
+ .capabilities-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 16px}
+ .capability{flex:0 0 26.6875rem;width:26.6875rem;max-width:100%}
+}
+@container capability-shell (width < 54.375rem){
+ .capabilities-grid{justify-content:start}
 }
 /* One content-derived mobile breakpoint: the 95px RU heading measures about 547px. */
-@container capability-shell (width < 34.375rem){
+@media(max-width:600px){
  body[data-page="home"] .capabilities .capabilities-head h2{font-size:2.625rem}
  body[data-page="home"] .capabilities .capability h3{font-size:1.125rem;line-height:1.2}
  body[data-page="home"] .capabilities .capability>p:not(.capability-tools){font-size:.875rem;line-height:1.6}
  body[data-page="home"] .capabilities .capabilities-head>p{font-size:.9375rem;line-height:1.75}
 }
-@container capability-shell (width < 18.5rem){
- .capabilities-grid{grid-template-columns:minmax(0,1fr);row-gap:2rem}
- .capability,.capability:nth-child(3){grid-column:auto}
-}
+
 body[data-page="home"] h1,body[data-page="home"] h2,body[data-page="home"] h3,
 body[data-page="home"] h4,body[data-page="home"] p,
 body[data-page="home"] .hero-title>span>span{overflow-wrap:anywhere;min-width:0}
@@ -768,4 +794,35 @@ body[data-page="home"] .hero-bottom p{flex:0 0 auto}
   body[data-page="home"]{--home-section-entry-gap:7.5rem;}
   body[data-page="home"] .works{padding-top:var(--home-section-entry-gap);padding-bottom:0;}
   body[data-page="home"] .about.journey{padding-top:var(--home-section-entry-gap);}
+}
+
+/* Mobile layout — intentional Fill exception to the fixed desktop case tracks. */
+@media(max-width:600px){
+ body[data-page="home"] .works{border-top:0;padding-top:24px;padding-bottom:24px}
+ body[data-page="home"] .work-sections>.work-group{row-gap:20px;padding:24px 0 48px}
+ body[data-page="home"] .work-sections>.work-group:last-child{padding-bottom:24px}
+ /* Mobile category hierarchy: heading fills the row; descriptive lead stays desktop-only. */
+ .work-sections .work-group-info{width:100%;max-width:100%}
+ .work-sections .work-group-info>p{display:none}
+ .work-sections .work-group-title{margin-bottom:0;text-wrap:balance}
+ .work-sections .work-group-grid{--card-width:100%;grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .work-sections .work-group-grid:not(:has(.work-card:nth-child(2))){grid-template-columns:minmax(0,1fr)}
+ .work-sections .work-card,.work-sections .work-caption{width:100%;max-width:100%}
+ body[data-page="home"] .about.journey{padding-block:48px}
+ .journey-intro{grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:40px}
+ .journey-intro .journey-head,.journey-intro .journey-head p:last-child,.journey-stages,.journey-stage,.journey-stage p:last-child{width:100%;max-width:100%;margin-inline:0}
+ .journey-stages{gap:36px}
+ .journey-portrait{width:100%;max-width:100%;--portrait-mask-gap:100px;clip-path:inset(var(--portrait-cut-top,0px) 0 var(--portrait-cut-bottom,0px) 0);will-change:clip-path;border:0;box-shadow:none;background:transparent}
+ .journey-portrait:not(.is-loaded){display:block}
+ /* The crop is on the portrait itself, so no overlay edge can show. */
+ .capabilities{padding-block:48px}
+ .capabilities-head{margin-bottom:28px;gap:16px}
+ .capabilities-head>p{width:100%;max-width:100%}
+ .capabilities-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+ .capabilities-grid .capability{width:100%;max-width:100%;grid-column:auto;padding-top:20px}
+ .capability h3{min-height:0}
+ .capability>p:not(.capability-tools){max-width:100%}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){
+ .journey-portrait{clip-path:none;will-change:auto}
 }

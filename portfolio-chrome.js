@@ -119,6 +119,11 @@ const labels=[...document.querySelectorAll('[data-en]')].map(el=>({el,ru:el.data
 const aria=[...document.querySelectorAll('[data-en-aria]')].map(el=>({el,ru:el.getAttribute('aria-label'),en:el.dataset.enAria}));
 const picker=header.querySelector('.language-picker'),button=document.querySelector('#language'),option=document.querySelector('#language-option');
 const menu=document.querySelector('#menu'),closeMenu=document.querySelector('#close-menu');
+// A dialog should focus its close control, never the wordmark on opening.
+closeMenu.setAttribute('autofocus','');
+const setMenuInput=mode=>document.documentElement.dataset.menuInput=mode;
+document.addEventListener('pointerdown',()=>setMenuInput('pointer'),{capture:true,passive:true});
+document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))setMenuInput('keyboard')},true);
 const closePicker=()=>{picker.classList.remove('is-open');button.setAttribute('aria-expanded','false')};const openPicker=()=>{picker.classList.add('is-open');button.setAttribute('aria-expanded','true')};
 button.addEventListener('click',e=>{if(e.detail>0&&matchMedia('(hover:hover) and (pointer:fine)').matches){openPicker();return}picker.classList.contains('is-open')?closePicker():openPicker()});option.addEventListener('click',()=>{setLang(lang==='ru'?'en':'ru');closePicker();button.focus()});picker.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openPicker()});picker.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closePicker()});picker.addEventListener('focusout',e=>{if(!picker.contains(e.relatedTarget))closePicker()});picker.addEventListener('keydown',e=>{if(e.key==='Escape'){closePicker();button.focus()}else if(e.key==='ArrowDown'){e.preventDefault();openPicker();setTimeout(()=>{if(picker.classList.contains('is-open')&&picker.contains(document.activeElement))option.focus()},220)}});document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))closePicker()});
 menu.setAttribute('aria-controls','mobile-nav');
@@ -141,7 +146,7 @@ function openMobile(){
  if(mobile.open)return;
  closePicker();previousBodyOverflow=document.body.style.overflow;
  mobile.classList.remove('is-menu-active','is-menu-closing');
- mobile.showModal();menu.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';
+ mobile.showModal();closeMenu.focus({preventScroll:true});menu.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';
  if(motionMenu){
   alignMobileMenuIcon();
   if(reducedMotion.matches){mobile.classList.add('is-menu-active');return}

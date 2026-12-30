@@ -30,7 +30,7 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 .portfolio-header a:focus-visible,.portfolio-header button:focus-visible,.portfolio-footer a:focus-visible,.portfolio-footer button:focus-visible,.portfolio-mobile-nav a:focus-visible,.portfolio-mobile-nav button:focus-visible,.portfolio-case-links a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:5px}
 .portfolio-header.header{position:sticky;top:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px 0;margin-block:0;max-width:none;background:transparent;backdrop-filter:none;height:68px}
 .portfolio-header .wordmark{font-weight:600;font-size:16px;white-space:nowrap;letter-spacing:-.04em}
-.portfolio-header .wordmark span{color:var(--portfolio-accent)}
+.portfolio-header .wordmark span{color:inherit}
 .portfolio-header .nav{display:flex;gap:2px;position:absolute;left:50%;transform:translateX(-50%);background-color:rgba(18,18,18,.96);padding:4px;text-shadow:0 1px 5px rgba(0,0,0,.7);color:var(--portfolio-fg)}
 .portfolio-header .nav a,.portfolio-header .nav .sections-toggle{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:400;padding:10px 19px;border-radius:var(--radius-pill);border:0;background:transparent;line-height:1.2;color:var(--portfolio-fg);cursor:pointer}
 
@@ -186,6 +186,10 @@ body[data-page="home"] .capabilities{border-bottom-color:transparent;border-bott
 /* Floating translucent glass: keep the material visible over case imagery. */
 .portfolio-header .nav{background-color:rgba(16,16,16,.22);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%)}
 .portfolio-header.header::before{background:linear-gradient(to bottom,rgba(9,9,9,.48),rgba(9,9,9,.20) 58%,transparent)}
+/* Mobile scroll-reveal: a single floating overlay using the shared radius token. */
+@media(max-width:600px){
+ .portfolio-header.header::before{inset:0;left:50%;right:auto;width:calc(100vw - 12px);transform:translateX(-50%);border-radius:var(--radius-overlay);background:rgba(9,9,9,.85);border:0;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+}
 .portfolio-header .sections-list{background:rgba(20,20,20,.78)}
 .portfolio-case .case-demo-action{display:flex;width:max-content;max-width:100%;margin:16px 0 0 auto;align-items:center;justify-content:center;gap:12px;padding:10px 17px;border-radius:var(--radius-action);border:1px solid rgba(255,255,255,.26);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));color:var(--portfolio-fg);font:500 13px/1.35 var(--portfolio-font);transition:background .15s,border-color .15s;text-decoration:none}
 
@@ -199,7 +203,10 @@ body[data-page="home"] .capabilities{border-bottom-color:transparent;border-bott
 .portfolio-mobile-nav .mobile-nav-inner{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:0;padding:14px max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:transparent;border:0;border-radius:0;box-shadow:none}
 .portfolio-mobile-nav .mobile-nav-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
 .portfolio-mobile-nav .mobile-wordmark{font-size:16px;font-weight:600;letter-spacing:-.04em}
-.portfolio-mobile-nav .mobile-wordmark span{color:var(--portfolio-accent)}
+.portfolio-mobile-nav .mobile-wordmark span{color:inherit}
+/* Ignore touch selection and pointer-induced focus rings; keyboard focus stays visible. */
+.portfolio-header .wordmark,.portfolio-mobile-nav .mobile-wordmark,.portfolio-mobile-nav .close,.portfolio-header .menu{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html[data-menu-input="pointer"] :is(.portfolio-header .wordmark,.portfolio-mobile-nav .mobile-wordmark,.portfolio-mobile-nav .close,.portfolio-header .menu):focus{outline:none}
 .portfolio-mobile-nav .close{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--portfolio-fg);font-size:28px;font-weight:300;line-height:1;padding:0}
 .portfolio-mobile-nav .mobile-nav-links{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:clamp(28px,6svh,64px)}
 .portfolio-mobile-nav .mobile-nav-links a{display:flex;align-items:center;justify-content:flex-end;min-height:44px;font-size:15px;font-weight:500;letter-spacing:-.015em;padding-inline:12px}
