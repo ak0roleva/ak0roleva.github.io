@@ -93,7 +93,7 @@ const animateWheel=now=>{
  window.scrollTo({top:wheelPosition,behavior:'instant'});wheelFrame=requestAnimationFrame(animateWheel);
 };
 window.addEventListener('wheel',e=>{
- if(!mobileHeader.matches||reducedMotion.matches||mobile.open||e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||e.target.closest?.('input,textarea,select,dialog,[contenteditable]'))return;
+ if(!matchMedia("(hover:hover) and (pointer:fine)").matches||!mobileHeader.matches||reducedMotion.matches||mobile.open||e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||e.target.closest?.('input,textarea,select,dialog,[contenteditable]'))return;
  // Small pixel deltas belong to precision trackpads; their own momentum is preferable.
  if(!wheelFrame&&e.deltaMode===0&&Math.abs(e.deltaY)<40)return;
  const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?window.innerHeight:1);

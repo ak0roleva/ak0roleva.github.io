@@ -3,8 +3,7 @@
 @font-face{font-family:Portfolio Inter;src:url('Главная/assets/Inter_24pt-SemiBold.woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Portfolio Mono;src:url('Главная/assets/CascadiaMono.woff2');font-display:swap}
 :root{--portfolio-gutter:clamp(1.75rem,calc(4.6875vw - .25rem),3.5rem);--portfolio-mobile-gutter:var(--portfolio-gutter);--portfolio-shell:min(90rem,calc(100% - 2 * var(--portfolio-gutter)));--portfolio-text:660px;--portfolio-bg:#090909;--portfolio-fg:#f5f5f5;--portfolio-muted:#a6a6a6;--portfolio-accent:#C75BEF;--portfolio-metric-size:1.5rem;--portfolio-metric-label-size:.75rem;--portfolio-result-title-size:1.125rem;--portfolio-rule:#303030;--portfolio-font:Portfolio Inter,Arial,sans-serif;--portfolio-mono:Portfolio Mono,monospace;--portfolio-header-offset:100px}
-@media (max-width:600px){:root{--portfolio-header-offset:86px}}
-@media (max-width:390px){:root{--portfolio-gutter:clamp(1.5rem,calc(13.33333vw - 1.5rem),1.75rem)}}
+@media (max-width:600px){:root{--portfolio-header-offset:86px;--portfolio-gutter:max(1.125rem,env(safe-area-inset-left),env(safe-area-inset-right))}}
 html{scroll-padding-top:var(--portfolio-header-offset)}
 .shell,.portfolio-shell{width:var(--portfolio-shell);max-width:none;margin-inline:auto}
 body.portfolio-case{--bg:var(--portfolio-bg);--fg:var(--portfolio-fg);--ink:var(--portfolio-fg);--muted:var(--portfolio-muted);--accent:var(--portfolio-accent);--rule:var(--portfolio-rule);--copy:var(--portfolio-text);--wide:1440px;background:var(--portfolio-bg);color:var(--portfolio-fg);font:400 15px/1.65 var(--portfolio-font)}
@@ -24,7 +23,9 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 .portfolio-header a,.portfolio-footer a,.portfolio-mobile-nav a,.portfolio-case-links a{color:inherit;text-decoration:none}
 .portfolio-header button,.portfolio-footer button,.portfolio-mobile-nav button{color:inherit;cursor:pointer;font:inherit}
 .portfolio-header .glass,.portfolio-footer .glass,.portfolio-mobile-nav .glass,.portfolio-case-links .glass{border:1px solid rgba(255,255,255,.26);background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.008) 58%,rgba(255,255,255,.022));backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.025),0 5px 16px rgba(0,0,0,.12);border-radius:var(--radius-pill);transition:background .22s,border .22s,transform .25s}
-.portfolio-header .glass:hover,.portfolio-footer .glass:hover,.portfolio-mobile-nav .glass:hover,.portfolio-case-links .glass:hover{background-color:rgba(199,91,239,.035);border-color:rgba(199,91,239,.73)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-header .glass:hover,.portfolio-footer .glass:hover,.portfolio-mobile-nav .glass:hover,.portfolio-case-links .glass:hover{background-color:rgba(199,91,239,.035);border-color:rgba(199,91,239,.73)}}
+
 .portfolio-header .glass:active,.portfolio-footer .glass:active,.portfolio-case-links .glass:active{transform:scale(.97)}
 .portfolio-header a:focus-visible,.portfolio-header button:focus-visible,.portfolio-footer a:focus-visible,.portfolio-footer button:focus-visible,.portfolio-mobile-nav a:focus-visible,.portfolio-mobile-nav button:focus-visible,.portfolio-case-links a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:5px}
 .portfolio-header.header{position:sticky;top:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px 0;margin-block:0;max-width:none;background:transparent;backdrop-filter:none;height:68px}
@@ -32,7 +33,10 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 .portfolio-header .wordmark span{color:var(--portfolio-accent)}
 .portfolio-header .nav{display:flex;gap:2px;position:absolute;left:50%;transform:translateX(-50%);background-color:rgba(18,18,18,.96);padding:4px;text-shadow:0 1px 5px rgba(0,0,0,.7);color:var(--portfolio-fg)}
 .portfolio-header .nav a,.portfolio-header .nav .sections-toggle{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:400;padding:10px 19px;border-radius:var(--radius-pill);border:0;background:transparent;line-height:1.2;color:var(--portfolio-fg);cursor:pointer}
-.portfolio-header .nav a:hover,.portfolio-header .nav .sections-toggle:hover,.portfolio-header .nav a:focus-visible,.portfolio-header .nav .sections-toggle:focus-visible{background:rgba(255,255,255,.07)}
+
+.portfolio-header .nav a:focus-visible,.portfolio-header .nav .sections-toggle:focus-visible{background:rgba(255,255,255,.07)}
+@media (hover:hover) and (pointer:fine){.portfolio-header .nav a:hover,.portfolio-header .nav .sections-toggle:hover{background:rgba(255,255,255,.07)}}
+
 .portfolio-header .header-actions{display:flex;gap:8px;flex-shrink:0;align-items:center}
 .portfolio-header .language,.portfolio-header .menu{width:46px;height:46px;min-height:44px;font:12px var(--portfolio-mono);padding:0}
 .portfolio-header .menu{display:none}
@@ -40,7 +44,10 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 .portfolio-header .language-options{position:absolute;top:100%;left:0;padding-top:6px;visibility:hidden;opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
 .portfolio-header .language-picker.is-open .language-options{visibility:visible;opacity:1;transform:none;pointer-events:auto}
 .portfolio-header .language-options .language{border:0;background:none;color:rgba(245,245,245,.56);box-shadow:none;backdrop-filter:none;transition:color .2s}
-.portfolio-header .language-options .language:hover,.portfolio-header .language-options .language:focus-visible,.portfolio-header .language-options .language:active{color:var(--portfolio-fg);background:none;box-shadow:none;transform:none}
+
+.portfolio-header .language-options .language:focus-visible,.portfolio-header .language-options .language:active{color:var(--portfolio-fg);background:none;box-shadow:none;transform:none}
+@media (hover:hover) and (pointer:fine){.portfolio-header .language-options .language:hover{color:var(--portfolio-fg);background:none;box-shadow:none;transform:none}}
+
 .portfolio-header .language-options .language:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px}
 .portfolio-header .case-sections{position:relative;display:flex}
 .portfolio-header .sections-list{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:210px;width:max-content;max-width:280px;padding:6px;border-radius:var(--radius-overlay);background:rgba(20,20,20,.96);border:1px solid #ffffff26;box-shadow:0 12px 30px #0006;backdrop-filter:blur(20px);z-index:30}
@@ -51,7 +58,9 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 .portfolio-mobile-nav .mobile-nav-inner{background-color:rgba(18,18,18,.96);border-radius:0 0 22px 22px;padding:24px 24px max(40px,env(safe-area-inset-bottom));display:grid;gap:20px}
 .portfolio-mobile-nav .close{justify-self:end;width:45px;height:45px;font-size:25px;line-height:1;flex-shrink:0}
 .portfolio-mobile-nav .mobile-nav-inner>a{font-size:32px;font-weight:600;letter-spacing:-.05em}
-.portfolio-mobile-nav .mobile-nav-inner>a:hover,.portfolio-mobile-nav .mobile-section-list>a:hover{color:var(--portfolio-accent)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-mobile-nav .mobile-nav-inner>a:hover,.portfolio-mobile-nav .mobile-section-list>a:hover{color:var(--portfolio-accent)}}
+
 .portfolio-mobile-nav .mobile-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:14px 0 0;border-top:1px solid var(--portfolio-rule)}
 .portfolio-mobile-nav .mobile-section-list a{font-size:15px;min-height:36px;display:flex;align-items:center;line-height:1.3}
 .portfolio-mobile-nav .mobile-section-list>span{grid-column:1/-1;color:var(--portfolio-muted);font:11px var(--portfolio-mono)}
@@ -68,12 +77,19 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 .portfolio-footer .contact-socials{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .portfolio-footer .contact-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:8px 17px;font-size:13px;font-weight:500;white-space:nowrap;letter-spacing:-.01em}
 .portfolio-footer .contact-pill span[aria-hidden]{color:var(--portfolio-muted);font-size:14px;transition:color .2s}
-.portfolio-footer .contact-pill:hover span[aria-hidden]{color:var(--portfolio-fg)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-footer .contact-pill:hover span[aria-hidden]{color:var(--portfolio-fg)}}
+
 .portfolio-footer .contact-email-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
 .portfolio-footer .contact-email{font-size:15px;color:#b9b9be;overflow-wrap:anywhere;transition:color .2s}
-.portfolio-footer .contact-email:hover{color:var(--portfolio-fg)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-footer .contact-email:hover{color:var(--portfolio-fg)}}
+
 .portfolio-footer .contact-copy{display:grid;place-items:center;flex-shrink:0;width:38px;height:40px;padding:0;background:none;border:0;color:#a6a6af;cursor:pointer;transition:color .2s}
-.portfolio-footer .contact-copy:hover,.portfolio-footer .contact-copy:focus-visible{color:var(--portfolio-fg)}
+
+.portfolio-footer .contact-copy:focus-visible{color:var(--portfolio-fg)}
+@media (hover:hover) and (pointer:fine){.portfolio-footer .contact-copy:hover{color:var(--portfolio-fg)}}
+
 .portfolio-footer .copy-outline{position:relative;width:14px;height:14px}
 .portfolio-footer .copy-outline::before,.portfolio-footer .copy-outline::after{content:'';position:absolute;border:1px solid currentColor;border-radius:2px;width:9px;height:9px}
 .portfolio-footer .copy-outline::before{top:0;left:0;background:var(--portfolio-bg)}
@@ -106,14 +122,23 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
 @media(prefers-reduced-motion:reduce){.portfolio-header *,.portfolio-footer *,.portfolio-mobile-nav *,.portfolio-case-links *{transition:none!important;animation:none!important}}
 
 /* Borderless glass case navigation; keep the keyboard focus indicator. */
-.portfolio-case-links>a.glass,.portfolio-case-links>a.glass:hover{
+
+.portfolio-case-links>a.glass{
  border-color:transparent;
  box-shadow:0 6px 18px rgba(0,0,0,.12);
 }
-.portfolio-case-links>a.glass:hover{background-color:rgba(199,91,239,.065)}
+@media (hover:hover) and (pointer:fine){.portfolio-case-links>a.glass:hover{
+ border-color:transparent;
+ box-shadow:0 6px 18px rgba(0,0,0,.12);
+}}
+
+
+@media (hover:hover) and (pointer:fine){.portfolio-case-links>a.glass:hover{background-color:rgba(199,91,239,.065)}}
+
 
 /* Editorial previous/next navigation, visually integrated into the page. */
-.portfolio-case-links>a.glass,.portfolio-case-links>a.glass:hover{
+
+.portfolio-case-links>a.glass{
  background:transparent;
  border-color:transparent;
  box-shadow:none;
@@ -121,8 +146,19 @@ body.portfolio-case>main .meta dt,body.portfolio-case>main figcaption{font-famil
  -webkit-backdrop-filter:none;
  padding-inline:0;
 }
+@media (hover:hover) and (pointer:fine){.portfolio-case-links>a.glass:hover{
+ background:transparent;
+ border-color:transparent;
+ box-shadow:none;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+ padding-inline:0;
+}}
+
 .portfolio-case-links>a.glass strong{transition:color .15s ease-out}
-.portfolio-case-links>a.glass:hover strong{color:var(--portfolio-accent)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-case-links>a.glass:hover strong{color:var(--portfolio-accent)}}
+
 @media(prefers-reduced-motion:reduce){.portfolio-case-links>a.glass strong{transition:none}}
 
 /* Editorial consistency: one introductory layout and isolated shared chrome on all active cases. */
@@ -152,7 +188,9 @@ body[data-page="home"] .capabilities{border-bottom-color:transparent;border-bott
 .portfolio-header.header::before{background:linear-gradient(to bottom,rgba(9,9,9,.48),rgba(9,9,9,.20) 58%,transparent)}
 .portfolio-header .sections-list{background:rgba(20,20,20,.78)}
 .portfolio-case .case-demo-action{display:flex;width:max-content;max-width:100%;margin:16px 0 0 auto;align-items:center;justify-content:center;gap:12px;padding:10px 17px;border-radius:var(--radius-action);border:1px solid rgba(255,255,255,.26);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));color:var(--portfolio-fg);font:500 13px/1.35 var(--portfolio-font);transition:background .15s,border-color .15s;text-decoration:none}
-.portfolio-case .case-demo-action:hover{border-color:var(--portfolio-accent);background:rgba(199,91,239,.08)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-case .case-demo-action:hover{border-color:var(--portfolio-accent);background:rgba(199,91,239,.08)}}
+
 
 /* Mobile contact actions and full-screen navigation; desktop chrome stays unchanged. */
 .mobile-hero-actions,.portfolio-footer .contact-pill.mobile-cv{display:none}
@@ -165,12 +203,16 @@ body[data-page="home"] .capabilities{border-bottom-color:transparent;border-bott
 .portfolio-mobile-nav .close{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--portfolio-fg);font-size:28px;font-weight:300;line-height:1;padding:0}
 .portfolio-mobile-nav .mobile-nav-links{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:clamp(28px,6svh,64px)}
 .portfolio-mobile-nav .mobile-nav-links a{display:flex;align-items:center;justify-content:flex-end;min-height:44px;font-size:15px;font-weight:500;letter-spacing:-.015em;padding-inline:12px}
-.portfolio-mobile-nav .mobile-nav-links a:hover{color:var(--portfolio-accent)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-mobile-nav .mobile-nav-links a:hover{color:var(--portfolio-accent)}}
+
 .portfolio-mobile-nav .mobile-nav-contacts{display:grid;justify-items:end;gap:16px;margin-top:auto;padding-top:36px}
 .portfolio-mobile-nav .mobile-nav-socials{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .portfolio-mobile-nav .mobile-nav-socials a,.mobile-hero-actions .mobile-action,.portfolio-footer .contact-socials .contact-pill.mobile-cv{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:10px 19px;font-size:14px;font-weight:500;line-height:1.2;border:0;background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);border-radius:var(--radius-pill);transition:background .15s,transform .12s}
 .portfolio-mobile-nav .mobile-nav-socials a{min-width:94px}
-.portfolio-mobile-nav .mobile-nav-socials a:hover,.mobile-hero-actions .mobile-action:hover{background-color:rgba(199,91,239,.12)}
+
+@media (hover:hover) and (pointer:fine){.portfolio-mobile-nav .mobile-nav-socials a:hover,.mobile-hero-actions .mobile-action:hover{background-color:rgba(199,91,239,.12)}}
+
 .portfolio-mobile-nav .mobile-nav-socials a span[aria-hidden],.mobile-hero-actions .mobile-action span[aria-hidden]{color:var(--portfolio-muted)}
 .portfolio-mobile-nav .mobile-nav-direct{display:grid;gap:6px;max-width:100%}
 .portfolio-mobile-nav .contact-email-row{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0}
@@ -238,7 +280,7 @@ body.portfolio-case[data-page="tempo"] main .diagram svg{display:block;width:100
    8 caption/source, 16 close group, 24 text + evidence, 32 transition,
    48 new topic within a section, 80 new section. Desktop is unchanged. */
 @media(max-width:600px){
-  body.portfolio-case{--case-caption:8px;--case-paragraph:12px;--case-close:16px;--case-related:24px;--case-transition:32px;--case-group:48px;--case-section:80px}
+  body.portfolio-case{--case-caption:8px;--case-paragraph:12px;--case-close:16px;--case-related:24px;--case-transition:32px;--case-group:40px;--case-section:64px}
   body.portfolio-case>main>.intro{margin-bottom:var(--case-related)}
   body.portfolio-case>main>.intro+*{margin-block:0}
   body.portfolio-case>main>section[id]{display:flow-root;margin-block:var(--case-section) 0;padding-block:0}
@@ -266,7 +308,9 @@ body.portfolio-case[data-page="tempo"] main .diagram svg{display:block;width:100
 /* Case introduction: metadata is its own information group. */
 body.portfolio-case[data-page="b2b"] main .hero-demo-caption{display:flex;justify-content:flex-end;margin-top:12px;padding:0}
 body.portfolio-case[data-page="b2b"] main .case-demo-link{display:inline-flex;align-items:center;min-height:44px;color:var(--portfolio-fg);font:500 14px/1.35 var(--portfolio-font);text-decoration:none;padding:0 2px;transition:color .15s ease-out}
-body.portfolio-case[data-page="b2b"] main .case-demo-link:hover{color:var(--portfolio-accent)}
+
+@media (hover:hover) and (pointer:fine){body.portfolio-case[data-page="b2b"] main .case-demo-link:hover{color:var(--portfolio-accent)}}
+
 body.portfolio-case[data-page="b2b"] main .case-demo-link:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:4px}
 @media(max-width:600px){
  body.portfolio-case>main>.intro .meta{margin-top:var(--case-group);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 16px}
@@ -441,3 +485,72 @@ body.portfolio-case>main #result :is(.cs-result,.bw-audit-metrics) strong{font-s
 body.portfolio-case>main #result :is(.cs-result>div>span,.bw-audit-metrics small){font-size:var(--portfolio-metric-label-size);line-height:1.5;color:var(--portfolio-muted)}
 body.portfolio-case>main #result :is(.bw-result,.ta-outcome) strong{font-size:var(--portfolio-result-title-size);line-height:1.4;font-weight:600;letter-spacing:-.02em;color:var(--portfolio-fg)}
 body.portfolio-case>main #result :is(.bw-result,.ta-outcome) small{font-size:var(--portfolio-metric-label-size);color:var(--portfolio-accent)}
+
+/* Native touch: remove browser tap tint without masking keyboard focus. */
+@media (hover:none), (pointer:coarse){
+ :is(a,button,input,select,textarea,[role="button"]){-webkit-tap-highlight-color:transparent}
+ :is(a,button,[role="button"]):focus:not(:focus-visible){outline:none}
+}
+@media(max-width:600px){
+ body.portfolio-case>main>.intro,body.portfolio-case>main section>.copy,body.portfolio-case>main section#result>:is(.cs-result,.ta-outcome,.bw-result,.bw-audit-metrics){width:100%;max-width:100%}
+ body.portfolio-case>main>.intro>p{width:100%;max-width:100%}
+ .portfolio-case-links{margin-block:40px 36px}
+}
+
+/* Editorial reading typography — independent of the product UI shown in each case.
+   Fixed semantic text sizes at ordinary viewport widths; related text stays compact. */
+:root{
+ --portfolio-prose-size:1.0625rem;
+ --portfolio-prose-leading:1.425;
+ --portfolio-support-size:.9375rem;
+ --portfolio-support-leading:1.4;
+ --portfolio-note-size:.75rem;
+ --portfolio-note-leading:1.4;
+}
+body[data-page="home"] .journey-head>p:last-child,
+body[data-page="home"] .journey-stage>div>p:last-child,
+body[data-page="home"] .capabilities .capabilities-head>p,
+body[data-page="home"] .capabilities .capability>p:not(.capability-tools){font-size:var(--portfolio-prose-size);line-height:var(--portfolio-prose-leading)}
+body[data-page="home"] .capabilities .capability-tools{font-size:var(--portfolio-note-size);line-height:var(--portfolio-note-leading)}
+body[data-page="home"] .journey-confidentiality{font-size:.875rem;line-height:1.4}
+/* Keep the previously accepted single-line Tempo Atlas subtitle on narrow phones. */
+body[data-page="home"] .work-sections .work-caption>p{line-height:1.38}
+body[data-page="home"] .work-group-info>p{line-height:1.4}
+body.portfolio-case[data-page]>main .copy p,
+body.portfolio-case[data-page]>main>.intro>p{font-size:var(--portfolio-prose-size);line-height:var(--portfolio-prose-leading)}
+body.portfolio-case[data-page]>main .copy h3{line-height:1.25}
+body.portfolio-case[data-page]>main figcaption{font-size:var(--portfolio-note-size);line-height:var(--portfolio-note-leading)}
+/* Only explanatory/comparison panels, not the editor, calendar, chat, form or source UI. */
+body.portfolio-case[data-page]>main :is(.bw-review>div,.cs-pair>article,.cs-composition>div,.tb-compare>article,.ta-observations>article,.ta-report-notes>div)>p{font-size:var(--portfolio-support-size);line-height:var(--portfolio-support-leading)}
+body.portfolio-case[data-page]>main :is(.bw-review>div,.cs-pair>article,.cs-composition>div,.tb-compare>article,.ta-observations>article,.ta-report-notes>div)>h3{line-height:1.25}
+body.portfolio-case[data-page]>main :is(.cs-parameters>article>div,.ta-qa-case>div)>p{line-height:1.4}
+@media(max-width:600px){
+ body[data-page="home"] .hero-bottom p{font-size:var(--portfolio-prose-size);line-height:var(--portfolio-prose-leading)}
+ body[data-page="home"] .capabilities .capability h3{font-size:1.25rem;line-height:1.2;margin-bottom:12px}
+ body[data-page="home"] .capabilities .capability>p:not(.capability-tools){margin-bottom:16px}
+}
+
+/* Static case graphics: desktop reference rendered as one image per language.
+   The original authoring markup lives in templates; actual interactive demos remain desktop-only. */
+body.portfolio-case>main .case-static-art{display:block;width:100%;max-width:var(--art-max,100%);box-sizing:border-box;margin:var(--art-margin-top,24px) auto var(--art-margin-bottom,0px);padding:0;border:0;background:none;min-width:0;overflow:visible}
+body.portfolio-case>main .case-static-art>.case-art-link{display:block;width:100%;max-width:100%;padding:0;margin:0;border:0;background:none;line-height:0}
+body.portfolio-case>main .case-static-art>.case-art-link>img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;box-sizing:border-box;border:0;border-radius:0;margin:0;padding:0}
+body.portfolio-case>main .case-static-art>figcaption{font-size:var(--portfolio-note-size);line-height:var(--portfolio-note-leading);margin:8px 0 0;color:var(--portfolio-muted)}
+body.portfolio-case>main .case-static-art .case-art-link:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:3px}
+html:lang(ru) body.portfolio-case>main .case-static-art>.case-art-en,html:lang(en) body.portfolio-case>main .case-static-art>.case-art-ru{display:none}
+body.portfolio-case>main .case-mobile-snapshot{display:none}
+@media(max-width:1023px){
+ body.portfolio-case>main .case-live-demo{display:none!important}
+ body.portfolio-case>main .case-mobile-snapshot{display:block}
+}
+@media(max-width:600px){
+ body.portfolio-case>main>.case-mobile-snapshot,body.portfolio-case>main>.case-static-art{margin-block:0}
+ body.portfolio-case>main>section[id]>.case-static-art{width:100%;max-width:100%;margin-block:var(--case-related) 0}
+ body.portfolio-case>main>section[id]>.case-static-art[data-case-gap="8"]{margin-top:var(--case-caption)}
+ body.portfolio-case>main>section[id]>.case-static-art[data-case-gap="16"]{margin-top:var(--case-close)}
+ body.portfolio-case>main>section[id]>.case-static-art[data-case-gap="32"]{margin-top:var(--case-transition)}
+ body.portfolio-case>main>section[id]>.case-static-art[data-case-gap="48"]{margin-top:var(--case-group)}
+ body.portfolio-case>main>section[id]>figure:not(.case-static-art):not(.case-live-demo){margin-bottom:0}
+ /* Captions stay attached to their visual; semantic text groups have consistent spacing. */
+ body.portfolio-case>main>section[id]>figcaption,body.portfolio-case>main>section[id]>.bw-caption{margin-top:var(--case-caption)}
+}
