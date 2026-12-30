@@ -1,0 +1,34 @@
+/* Portfolio visual tokens v1 — intentionally distinct from the UIs shown inside screenshots. */
+:root {
+  --radius-detail: 4px;
+  --radius-component: 8px;
+  --radius-frame: 12px;
+  --radius-overlay: 24px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+  --radius-action: var(--radius-pill);
+  --radius-media: var(--radius-frame);
+  --radius-diagram: var(--radius-frame);
+  --radius-node: var(--radius-component);
+}
+/* All portfolio-level frames share the same radius. The depicted products retain their own design. */
+.glass:not(.mobile-nav-inner), .nav a, .case-toc a, .tool-chips span, .case-link { border-radius: var(--radius-action); }
+.lang { border-radius: var(--radius-circle); }
+.project-media, .project-media.tempo, .category .project-media,
+.play-card .project-media, .motion-lab,
+.sheet-visuals .artwork, .case-figure .artwork, .sheet-visuals img, .zoom-image,
+.case-figure > img, .case-figure > a > img,
+.shot:not(.device), .shot:not(.device) img, .interface-scroll, .interface img, .hero img,
+.detail-grid img, .stories img, .format-grid img,
+.evidence-wide img, .evidence-chat img, .form-evidence img,
+.inset-shot { border-radius: var(--radius-media); }
+.diagram, .workflow, .block-model, .db, .triage, .digest, .form-plate {
+  border-radius: var(--radius-diagram);
+}
+.diagram .step, .workflow .step, .diagram .node, .block-row {
+  border-radius: var(--radius-node);
+}
+/* Frames with an intentional white inset have subordinate corners. */
+.inset-shot img { border-radius: var(--radius-component); }
+/* Do not override device geometry, chat UI, icons, plots, or interface elements inside assets. */
+
